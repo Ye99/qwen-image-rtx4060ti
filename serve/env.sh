@@ -14,7 +14,7 @@ model_path=${MODEL_PATH:-$(ls -d "${HF_HOME:-$HOME/.cache/huggingface}"/hub/mode
 
 export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda} TORCH_CUDA_ARCH_LIST=${TORCH_CUDA_ARCH_LIST:-8.9}
 export PATH=${lightx2v_path}/.venv/bin:${CUDA_HOME}/bin:$PATH
-export DTYPE=BF16 SENSITIVE_LAYER_DTYPE=None HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
+export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
 source "${lightx2v_path}/scripts/base/base.sh"
 
 # Configs reference checkpoints as __FP8_DIR__/...; resolve them into a temp copy.

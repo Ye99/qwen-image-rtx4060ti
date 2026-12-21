@@ -58,11 +58,11 @@ Tested with LightX2V `a013679e` plus the cancel patch, SageAttention `eed55af`, 
 mkdir -p "$WORK_DIR" && cd "$WORK_DIR"     # e.g. WORK_DIR=~/p/qwen-image
 git clone https://github.com/Ye99/qwen-image-rtx4060ti.git
 
-# 1. LightX2V: fork = upstream 8a97c759 + the cancel patch, on branch rtx4060ti
+# 1. LightX2V: fork = upstream a013679e + the cancel patch, on branch rtx4060ti
 git clone -b rtx4060ti https://github.com/Ye99/LightX2V.git
 git -C LightX2V remote add upstream https://github.com/ModelTC/LightX2V.git
 git -C LightX2V remote set-url --push upstream DISABLED-do-not-push-to-upstream
-# (or: clone ModelTC/LightX2V, checkout 8a97c7591d7252ef491392e83e1eb18617ac9368,
+# (or: clone ModelTC/LightX2V, checkout a013679eae617b47e5db207b253d8f018297e172,
 #  git apply ../qwen-image-rtx4060ti/serve/patches/lightx2v-cancel-stops-generation.patch)
 
 # 2. LightX2V venv at the exact tested versions (sglang-kernel 0.4.8, the FP8 GEMM that runs on Ada, pins torch 2.13.0)
@@ -70,7 +70,7 @@ cd LightX2V && uv venv .venv --python 3.12
 uv pip install --python .venv -r ../qwen-image-rtx4060ti/serve/requirements.lock.txt
 uv pip install --python .venv --no-deps -e .
 
-# 3. SageAttention2 from source (LightX2V uses its Triton int8 kernel on sm_89; PyPI only has v1)
+# 3. SageAttention2 from source (PyPI only has v1; eed55af or newer, whose CUDA kernels launch on the current stream)
 cd "$WORK_DIR" && git clone https://github.com/thu-ml/SageAttention.git && git -C SageAttention checkout eed55af
 cd SageAttention && CUDA_HOME=/usr/local/cuda TORCH_CUDA_ARCH_LIST=8.9 MAX_JOBS=8 \
     uv pip install --python ../LightX2V/.venv --no-build-isolation .
@@ -150,7 +150,6 @@ HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segme
 - **The FP8 DiT (6.8 GB) and FP8 text encoder (7.7 GB) don't fit on one card with activations.**
   - 1 GPU: `cpu_offload` with `offload_granularity: "model"`.
   - 2 GPUs: text encoder split by tensor parallelism and still offloaded after encoding, DiT replicated with Ulysses SP.
-- **The converter JIT-compiles a CUDA extension.** It needs `ninja`, which is missing from LightX2V's `pyproject.toml`.
 
 ## LightX2V server patch
 
