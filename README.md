@@ -52,7 +52,7 @@ $WORK_DIR/
 
 ## Setup
 
-Tested with LightX2V `8a97c759` plus the cancel patch, SageAttention `d1a57a5`, torch 2.13.0+cu130, CUDA toolkit 13.3, NVIDIA driver 615, and Python 3.12 managed by [uv](https://github.com/astral-sh/uv). Nothing is installed into the system Python. The same steps restore the environment on a new host; everything except data (see below) is in git.
+Tested with LightX2V `8a97c759` plus the cancel patch, SageAttention `eed55af`, torch 2.13.0+cu130, CUDA toolkit 13.3, NVIDIA driver 615, and Python 3.12 managed by [uv](https://github.com/astral-sh/uv). Nothing is installed into the system Python. The same steps restore the environment on a new host; everything except data (see below) is in git.
 
 ```bash
 mkdir -p "$WORK_DIR" && cd "$WORK_DIR"     # e.g. WORK_DIR=~/p/qwen-image
@@ -71,7 +71,7 @@ uv pip install --python .venv -r ../qwen-image-rtx4060ti/serve/requirements.lock
 uv pip install --python .venv --no-deps -e .
 
 # 3. SageAttention2 from source (LightX2V uses its Triton int8 kernel on sm_89; PyPI only has v1)
-cd "$WORK_DIR" && git clone https://github.com/thu-ml/SageAttention.git && git -C SageAttention checkout d1a57a5
+cd "$WORK_DIR" && git clone https://github.com/thu-ml/SageAttention.git && git -C SageAttention checkout eed55af
 cd SageAttention && CUDA_HOME=/usr/local/cuda TORCH_CUDA_ARCH_LIST=8.9 MAX_JOBS=8 \
     uv pip install --python ../LightX2V/.venv --no-build-isolation .
 

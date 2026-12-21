@@ -2,7 +2,7 @@
 #   uv pip install --python .venv -r requirements.lock.txt
 # then install from source (not on PyPI at these versions):
 #   LightX2V:      uv pip install --python .venv --no-deps -e .    (Ye99/LightX2V branch rtx4060ti)
-#   SageAttention: thu-ml/SageAttention d1a57a5, built for sm_89 (see README)
+#   SageAttention: thu-ml/SageAttention eed55af (kernels launch on the current CUDA stream, PR #380), built for sm_89 (see README)
 accelerate==1.15.0
 aio-pika==10.1.0
 aioboto3==15.5.0
