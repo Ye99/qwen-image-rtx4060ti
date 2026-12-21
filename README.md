@@ -52,7 +52,7 @@ $WORK_DIR/
 
 ## Setup
 
-Tested with LightX2V `8a97c759` plus the cancel patch, SageAttention `eed55af`, torch 2.13.0+cu130, CUDA toolkit 13.3, NVIDIA driver 615, and Python 3.12 managed by [uv](https://github.com/astral-sh/uv). Nothing is installed into the system Python. The same steps restore the environment on a new host; everything except data (see below) is in git.
+Tested with LightX2V `a013679e` plus the cancel patch, SageAttention `eed55af`, torch 2.13.0+cu130, CUDA toolkit 13.3, NVIDIA driver 615, and Python 3.12 managed by [uv](https://github.com/astral-sh/uv). Nothing is installed into the system Python. The same steps restore the environment on a new host; everything except data (see below) is in git.
 
 ```bash
 mkdir -p "$WORK_DIR" && cd "$WORK_DIR"     # e.g. WORK_DIR=~/p/qwen-image

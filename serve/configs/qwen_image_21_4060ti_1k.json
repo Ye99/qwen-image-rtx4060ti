@@ -1,6 +1,5 @@
 {
     "infer_steps": 40,
-    "resolution": 1024,
     "vae_scale_factor": 16,
     "attn_type": "sage_attn2",
     "rope_type": "flashinfer_rope",
@@ -22,5 +21,8 @@
     "dit_quantized_ckpt": "__FP8_DIR__/Qwen-Image-2.1-fp8-sgl/qwen_image_21_fp8_sgl.safetensors",
     "vae_use_compile": true,
     "cpu_offload": true,
-    "offload_granularity": "model"
+    "offload_granularity": "model",
+    "request_defaults": {
+        "resolution": 1024
+    }
 }
